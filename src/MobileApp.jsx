@@ -6,10 +6,9 @@ import './index.css'; // Keep base styles, but we might override some layout thi
 const HomeIcon = () => (<span>🏠</span>);
 const MetricsIcon = () => (<span>📊</span>);
 const SettingsIcon = () => (<span>⚙️</span>);
-const DeviceIcon = () => (<span>📱</span>);
 
 const MobileApp = () => {
-    const { tds, pressure, depth, temperature, purity, status, battery, lastUpdated } = useWaterData();
+    const { tds, pressure, depth, temperature, purity, status, lastUpdated } = useWaterData();
     const [activeTab, setActiveTab] = useState('home');
     const [isDarkMode, setIsDarkMode] = useState(true);
 
@@ -166,99 +165,6 @@ const MobileApp = () => {
                         </div>
                     </div>
                 );
-            case 'device':
-                return (
-                    <div className="mobile-view device-view" style={{ padding: '20px', paddingBottom: '100px' }}>
-                        <h2 style={{ marginBottom: '20px' }}>Device Status</h2>
-                        
-                        <div style={{
-                            background: 'var(--card-bg)',
-                            borderRadius: '24px',
-                            padding: '24px',
-                            marginBottom: '20px',
-                            border: '1px solid var(--card-border)',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            textAlign: 'center'
-                        }}>
-                            <div style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '12px', letterSpacing: '1px' }}>BATTERY LEVEL</div>
-                            
-                            {/* Battery Visual */}
-                            <div style={{
-                                width: '120px',
-                                height: '60px',
-                                border: '3px solid var(--text-primary)',
-                                borderRadius: '12px',
-                                position: 'relative',
-                                display: 'flex',
-                                alignItems: 'center',
-                                padding: '4px',
-                                marginBottom: '16px',
-                                background: 'rgba(0,0,0,0.2)'
-                            }}>
-                                <div style={{
-                                    content: '""',
-                                    position: 'absolute',
-                                    right: '-8px',
-                                    top: '18px',
-                                    width: '6px',
-                                    height: '18px',
-                                    background: 'var(--text-primary)',
-                                    borderRadius: '0 4px 4px 0'
-                                }} />
-                                <div style={{
-                                    height: '100%',
-                                    width: `${Math.round(battery || 0)}%`,
-                                    background: (battery || 0) > 20 ? 'var(--accent-success)' : 'var(--accent-alert)',
-                                    borderRadius: '6px',
-                                    transition: 'width 1s ease-in-out'
-                                }} />
-                                <div style={{
-                                    position: 'absolute',
-                                    width: '100%',
-                                    left: 0,
-                                    textAlign: 'center',
-                                    fontWeight: 'bold',
-                                    fontSize: '20px',
-                                    color: (battery || 0) > 50 ? '#000' : 'var(--text-primary)',
-                                    textShadow: (battery || 0) > 50 ? 'none' : '0 1px 2px rgba(0,0,0,0.8)'
-                                }}>
-                                    {Math.round(battery || 0)}%
-                                </div>
-                            </div>
-                            <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>
-                                Estimated time remaining: ~{Math.round((battery || 0) * 0.4)} hours
-                            </p>
-                        </div>
-                        
-                        <h3 style={{ marginBottom: '16px', fontSize: '18px' }}>Connected Sensors</h3>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px' }}>
-                            {['TDS Sensor', 'Pressure Sensor', 'Temperature Sensor', 'Depth Sensor'].map((sensor, idx) => (
-                                <div key={idx} style={{
-                                    background: 'var(--card-bg)',
-                                    padding: '16px',
-                                    borderRadius: '16px',
-                                    border: '1px solid var(--card-border)',
-                                    display: 'flex',
-                                    justifyContent: 'space-between',
-                                    alignItems: 'center'
-                                }}>
-                                    <span>{sensor}</span>
-                                    <span style={{
-                                        display: 'inline-block',
-                                        padding: '4px 10px',
-                                        borderRadius: '12px',
-                                        background: 'rgba(0, 255, 157, 0.1)',
-                                        color: 'var(--accent-success)',
-                                        fontSize: '12px',
-                                        fontWeight: 'bold'
-                                    }}>Online</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                );
             default:
                 return null;
         }
@@ -302,12 +208,6 @@ const MobileApp = () => {
                     onClick={() => setActiveTab('metrics')}
                     icon={<MetricsIcon />}
                     label="Metrics"
-                />
-                <NavButton
-                    active={activeTab === 'device'}
-                    onClick={() => setActiveTab('device')}
-                    icon={<DeviceIcon />}
-                    label="Device"
                 />
                 <NavButton
                     active={activeTab === 'settings'}

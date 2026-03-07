@@ -8,14 +8,13 @@ export const useWaterData = () => {
     temperature: null,
     purity: null,
     status: 'Waiting...',
-    battery: 89,
     lastUpdated: null
   });
 
   useEffect(() => {
     // Initial fetch/sim
     const updateData = () => {
-      setData(prev => {
+      setData(() => {
         // Simulate fluctuations or fetch from API
         const baseTds = 120;
         const newTds = Math.max(0, Math.min(500, baseTds + (Math.random() - 0.5) * 20));
@@ -35,7 +34,6 @@ export const useWaterData = () => {
           temperature: Number(newTemp.toFixed(1)),
           purity: Math.round(purityScore),
           status: purityScore > 80 ? 'Optimal' : purityScore > 50 ? 'Fair' : 'Poor',
-          battery: Math.max(0, (prev.battery || 89) - (Math.random() * 0.5)), // Mock drain
           lastUpdated: new Date().toISOString()
         };
       });
