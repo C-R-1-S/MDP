@@ -3,7 +3,7 @@ import { useWaterData } from '../hooks/useWaterData';
 import MetricCard from './MetricCard';
 
 const Dashboard = () => {
-    const { tds, pressure, depth, temperature, purity, status, lastUpdated } = useWaterData();
+    const { tds, pressure, depth, temperature, turbidity, purity, status, lastUpdated } = useWaterData();
     const [isDarkMode, setIsDarkMode] = useState(true);
 
     useEffect(() => {
@@ -54,12 +54,20 @@ const Dashboard = () => {
                     max={500}
                 />
                 <MetricCard
-                    title="Water Pressure"
-                    value={pressure}
-                    unit="PSI"
-                    icon="⚡"
+                    title="Tank Depth"
+                    value={depth !== null && depth !== undefined ? Number(depth).toFixed(2) : null}
+                    unit="m"
+                    icon="📏"
                     color="var(--accent-blue)"
-                    max={100}
+                    max={10}
+                />
+                <MetricCard
+                    title="Turbidity"
+                    value={turbidity !== null && turbidity !== undefined ? Number(turbidity).toFixed(1) : null}
+                    unit="NTU"
+                    icon="🌊"
+                    color="#48dbfb"
+                    max={3000}
                 />
                 <MetricCard
                     title="Temperature"
@@ -70,11 +78,19 @@ const Dashboard = () => {
                     max={50} // 50 deg C max for regular water
                 />
                 <MetricCard
+                    title="Pressure"
+                    value={pressure !== null && pressure !== undefined ? Number(pressure).toFixed(1) : null}
+                    unit="kPa"
+                    icon="⏱️"
+                    color="#FF5A5F"
+                    max={200}
+                />
+                <MetricCard
                     title="Purity"
                     value={purity}
                     unit="%"
                     icon="✨"
-                    color={purity > 80 ? 'var(--accent-cyan)' : purity > 50 ? '#F1C40F' : 'var(--accent-alert)'}
+                    color="var(--accent-success)"
                     max={100}
                 />
             </div>
@@ -135,7 +151,7 @@ const Dashboard = () => {
                             fontWeight: 'bold',
                             fontSize: '24px'
                         }}>
-                            {depth !== null ? `${depth}%` : '--'}
+                            {depth !== null && depth !== undefined ? `${Number(depth).toFixed(2)}m` : '--'}
                         </div>
                     </div>
                 </div>

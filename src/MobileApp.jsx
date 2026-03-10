@@ -4,11 +4,10 @@ import MetricCard from './components/MetricCard';
 import './index.css'; // Keep base styles, but we might override some layout things inline
 
 const HomeIcon = () => (<span>🏠</span>);
-const MetricsIcon = () => (<span>📊</span>);
 const SettingsIcon = () => (<span>⚙️</span>);
 
 const MobileApp = () => {
-    const { tds, pressure, depth, temperature, purity, status, lastUpdated } = useWaterData();
+    const { tds, pressure, depth, temperature, turbidity, purity, status, lastUpdated } = useWaterData();
     const [activeTab, setActiveTab] = useState('home');
     const [isDarkMode, setIsDarkMode] = useState(true);
 
@@ -66,25 +65,25 @@ const MobileApp = () => {
                         </div>
 
                         {/* Quick Glance */}
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                            <div style={{ background: 'var(--card-bg)', padding: '16px', borderRadius: '20px', border: '1px solid var(--card-border)' }}>
-                                <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>PURITY</div>
-                                <div style={{ fontSize: '24px', fontWeight: 'bold' }}>{purity}%</div>
-                            </div>
-                            <div style={{ background: 'var(--card-bg)', padding: '16px', borderRadius: '20px', border: '1px solid var(--card-border)' }}>
-                                <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>DEPTH</div>
-                                <div style={{ fontSize: '24px', fontWeight: 'bold' }}>{depth}%</div>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '16px', marginBottom: '24px' }}>
+                            <div style={{ background: 'var(--card-bg)', padding: '16px', borderRadius: '20px', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                                <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px', letterSpacing: '1px' }}>SYSTEM HEALTH</div>
+                                <div style={{ fontSize: '24px', fontWeight: 'bold', color: status === 'Optimal' ? 'var(--accent-success)' : 'var(--text-primary)' }}>{status}</div>
                             </div>
                         </div>
-                    </div>
-                );
-            case 'metrics':
-                return (
-                    <div className="mobile-view metrics-view" style={{ padding: '20px', paddingBottom: '100px' }}>
-                        <h2 style={{ marginBottom: '20px' }}>Sensor Data</h2>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+
+                        <h2 style={{ marginBottom: '16px', fontSize: '20px' }}>Sensor Data</h2>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                             <MetricCard
-                                title="Total Dissolved Solids"
+                                title="Turbidity"
+                                value={turbidity !== null && turbidity !== undefined ? Number(turbidity).toFixed(1) : null}
+                                unit="NTU"
+                                icon="🌊"
+                                color="#48dbfb"
+                                max={3000}
+                            />
+                            <MetricCard
+                                title="TDS"
                                 value={tds}
                                 unit="ppm"
                                 icon="💧"
@@ -92,20 +91,36 @@ const MobileApp = () => {
                                 max={500}
                             />
                             <MetricCard
-                                title="Water Pressure"
-                                value={pressure}
-                                unit="PSI"
-                                icon="⚡"
+                                title="Depth"
+                                value={depth !== null && depth !== undefined ? Number(depth).toFixed(2) : null}
+                                unit="m"
+                                icon="📏"
                                 color="var(--accent-blue)"
-                                max={100}
+                                max={10}
                             />
                             <MetricCard
-                                title="Temperature"
+                                title="Temp"
                                 value={temperature}
                                 unit="°C"
                                 icon="🌡️"
                                 color="#FF9F1C"
                                 max={50}
+                            />
+                            <MetricCard
+                                title="Pressure"
+                                value={pressure !== null && pressure !== undefined ? Number(pressure).toFixed(1) : null}
+                                unit="kPa"
+                                icon="⏱️"
+                                color="#FF5A5F"
+                                max={200}
+                            />
+                            <MetricCard
+                                title="Purity"
+                                value={purity}
+                                unit="%"
+                                icon="✨"
+                                color="var(--accent-success)"
+                                max={100}
                             />
                         </div>
                     </div>
@@ -202,12 +217,6 @@ const MobileApp = () => {
                     onClick={() => setActiveTab('home')}
                     icon={<HomeIcon />}
                     label="Home"
-                />
-                <NavButton
-                    active={activeTab === 'metrics'}
-                    onClick={() => setActiveTab('metrics')}
-                    icon={<MetricsIcon />}
-                    label="Metrics"
                 />
                 <NavButton
                     active={activeTab === 'settings'}
